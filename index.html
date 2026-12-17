@@ -142,6 +142,37 @@ nav .pill{min-width:0}.pw{max-width:100%}.pill a{flex:none}
 
 #dlg [hidden]{display:none!important}
 #dlg .btn{margin:4px 4px 4px 0}
+
+/* V5 — compact mobile navigation and hero spacing. Desktop stays unchanged. */
+@media(max-width:760px){
+  html{scroll-padding-top:88px}
+  nav{top:calc(10px + env(safe-area-inset-top,0px));width:min(520px,calc(100% - 20px));max-width:none;gap:0}
+  nav .dot{display:none}
+  nav .pw{width:100%;flex:1;min-width:0}
+  nav .pill{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:4px;overflow:visible;background:rgba(240,249,255,.88)}
+  nav.sc .pill{background:color-mix(in srgb,var(--paper) 92%,transparent)}
+  nav .pill .hl{display:none}
+  nav .pill a,nav .pill.hov a.on:not(.hot){min-width:0;min-height:48px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;padding:5px 1px;font-size:clamp(9px,2.75vw,12px);line-height:1.2;letter-spacing:0;color:#0d1b2a;text-align:center;white-space:nowrap}
+  nav.sc .pill a,nav.sc .pill.hov a.on:not(.hot){color:var(--ink)}
+  nav .pill a.on,nav.sc .pill a.on,nav .pill.hov a.on:not(.hot),nav.sc .pill.hov a.on:not(.hot){background:linear-gradient(135deg,#fff1a6,#ffd23f 55%,#ffb627);color:#2b1d00}
+  nav .pill a:not(.on):hover{background:rgba(127,205,255,.24)}
+  nav .pill a svg{width:17px;height:17px}
+  .hero{min-height:100vh;min-height:100svh}
+  .hero h1{padding:104px 16px 0;font-size:clamp(32px,9.2vw,55px);line-height:1.08}
+  .hero-sub{margin:16px 18px 0;font-size:clamp(14px,4vw,18px)}
+  .hero .cta{width:min(100% - 28px,440px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+  .hero .cta .btn{padding:14px 6px;min-height:48px;display:flex;align-items:center;justify-content:center;font-size:clamp(10px,3vw,13px);white-space:normal}
+  .stage{margin-top:0;height:clamp(270px,93vw,500px);flex-shrink:0}
+  .sil{width:min(100%,500px);max-width:100%}
+  .res{grid-template-columns:minmax(0,1fr)}
+  .facts li{grid-template-columns:minmax(65px,80px) minmax(0,1fr)}
+  .facts span{overflow-wrap:anywhere}
+  .cc{grid-template-columns:minmax(0,1fr)}
+  .cx>div{min-width:0}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  dialog{max-height:calc(100dvh - 32px);overflow:auto}
+}
+
 </style>
 </head>
 <body>
